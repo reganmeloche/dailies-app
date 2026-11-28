@@ -4,16 +4,13 @@ export enum CategoryEnum {
     JOKE = "joke",
     FACT = "fact",
     RIDDLE = "riddle",
-    QUOTE = "quote", 
-    POEM = "poem",
+    QUOTE = "quote",
     PICTURE = "picture",
     COMIC = "comic",
-    TROPE = "trope",
     QUIZ = "quiz",
     TIP = "tip",
     ART = "art",
-    MUSIC = "music",    
-    RECIPE = "recipe",
+    SOFTWARE = "software"
     // ...
 }
 
@@ -28,11 +25,6 @@ export const initialCategories: Category[] = [
     { name: CategoryEnum.QUIZ, frequency: 'daily', title: 'Quiz' },
     { name: CategoryEnum.TIP, frequency: 'daily', title: 'Tip' },
     { name: CategoryEnum.COMIC, frequency: 'daily', title: 'Comic' },
-
-    // Weekly
-    { name: CategoryEnum.POEM, frequency: 'weekly', title: 'Poem' },
-    { name: CategoryEnum.ART, frequency: 'weekly', title: 'Art' },
-    { name: CategoryEnum.TROPE, frequency: 'weekly', title: 'Trope' },
-    { name: CategoryEnum.MUSIC, frequency: 'weekly', title: 'Music' },
-    { name: CategoryEnum.RECIPE, frequency: 'weekly', title: 'Recipe' },
+    { name: CategoryEnum.SOFTWARE, frequency: 'daily', title: 'Software' },
+    { name: CategoryEnum.ART, frequency: 'daily', title: 'Art' },
 ];

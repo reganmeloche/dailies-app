@@ -1,24 +1,23 @@
 import { CategoryEnum } from './helpers/initialCategories';
 import { PrismaClient } from '@prisma/client';
 
-import { MyCategory } from './interfaces/IFetchContent';
+import { MyCategory } from './interfaces/myCategory';
+
 import { sampleArt } from './classes/art';
 import { sampleJokes } from './classes/joke';
 import { sampleComic } from './classes/calvinAndHobbes';
 import { sampleFacts } from './classes/fact';
 import { sampleQuotes } from './classes/quote';
-import { samplePoems } from './classes/poem';
 import { sampleRiddles } from './classes/riddle';
 import { samplePicture } from './classes/picture';
-import { sampleTrope } from './classes/trope';
 import { sampleQuiz } from './classes/quiz';
 import { sampleTip } from './classes/tip';
-import { sampleRecipe } from './classes/recipe';
-import { sampleMusic } from './classes/music';
+import { sampleSoftware } from './classes/software';
+import IStoreContent from './interfaces/IStoreContent';
 
 
 // For retrieving stored content
-class ContentStorage {
+class ContentStorage implements IStoreContent {
     private dbClient: PrismaClient;
     private sampleData: { [key in CategoryEnum]: MyCategory };
     
@@ -31,14 +30,11 @@ class ContentStorage {
             [CategoryEnum.COMIC]: sampleComic,  
             [CategoryEnum.FACT]: sampleFacts[0],
             [CategoryEnum.QUOTE]: sampleQuotes[0],
-            [CategoryEnum.POEM]: samplePoems[0],
             [CategoryEnum.RIDDLE]: sampleRiddles[0],
             [CategoryEnum.PICTURE]: samplePicture,
-            [CategoryEnum.TROPE]: sampleTrope,
             [CategoryEnum.QUIZ]: sampleQuiz,
             [CategoryEnum.TIP]: sampleTip,
-            [CategoryEnum.RECIPE]: sampleRecipe,
-            [CategoryEnum.MUSIC]: sampleMusic,
+            [CategoryEnum.SOFTWARE]: sampleSoftware,
         };
     }
 
@@ -57,6 +53,43 @@ class ContentStorage {
             return JSON.parse(JSON.stringify(this.sampleData[category]));
         }
     }
+
+    public async getN<T>(category: string, n: number): Promise<T[]> {
+        const categoryKey: string = category;
+
+        const records = await this.dbClient.entry.findMany({
+            where: { category: categoryKey },
+            orderBy: { datetime: 'desc' },
+            take: n,
+        });
+
+        if (records && records.length > 0) {
+            return records.map(record => JSON.parse(record.content as string));
+        } else {
+            // Probably log an error here, but for now just return empty array
+            return [] as T[];
+        }
+    }
+
+    public async deleteBefore(earliestDate: Date) {
+        await this.dbClient.entry.deleteMany({
+            where: {
+                datetime: { lt: earliestDate }
+            }
+        });
+    }
+
+    public async create(category: CategoryEnum, content: string) {
+        await this.dbClient.entry.create({
+            data: {
+                datetime: new Date(),
+                day: "", // Deprecated
+                category,
+                content
+            }
+        });
+    }
+
 }
   
 export default ContentStorage;

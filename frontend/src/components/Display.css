@@ -57,10 +57,9 @@
 
 .my-frame img {
   display: block;
-  max-width: 400px;
+  max-width: 800px;
   border-radius: 6px;
 }
-
 
 .quote-text {
   font-size: 1.05rem;
@@ -85,4 +84,17 @@
   border-radius: 8px;
   background-color: #fafafa;
   box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+
+.solution {
+    margin-top: 20px;
+}
+
+.solution-prompt {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.solution-prompt:hover {
+    text-decoration: underline;
 }

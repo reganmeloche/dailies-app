@@ -17,17 +17,9 @@ const TipDisplay: React.FC = () => {
     if (!tip) { return <p>Loading...</p>}
     return (
         <div className="component-container">
-            <h3 className="component-title">Daily Tips</h3>
-            <div className="list-group">
-            {tip.tips.map((item, index) => (
-                <div key={index} className="list-group-item">
-                    <p className="my-label">{item.theme}</p>
-                    <div>
-                        <p className="my-description">{item.text}</p>
-                    </div>
-                </div>
-            ))}
-            </div>
+            <h3 className="component-title">Daily Tip</h3>
+            <p className="my-label">{tip.theme}</p>
+            <p className="my-description">{tip.text}</p>
         </div>
     );
 };

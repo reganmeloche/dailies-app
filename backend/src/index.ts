@@ -67,7 +67,7 @@ app.post('/api/auth', async (req, res) => {
 // Validate an access token
 app.post('/api/validate', async (req, res) => {
     const { token } = req.body;
-    
+
     if (!token) {
         res.status(400).json({ error: 'Missing access token' });
     }
@@ -84,8 +84,7 @@ app.post('/api/validate', async (req, res) => {
 // Seed all data
 app.post('/api/seed', requireSeedSecret, async (req, res) => {
     try {
-        const frequency = req.query.frequency as string || 'daily'
-        await seeder.seed(frequency);
+        await seeder.seed();
         res.json('Seeding complete');
     } catch (error) {
         logger.error('Seeding error', { error });
@@ -110,7 +109,7 @@ app.post('/api/clear', requireSeedSecret, async (req, res) => {
     try {
         const weekAgo = new Date();
         weekAgo.setDate(weekAgo.getDate() - 7);
-        await seeder.clearBefore(weekAgo);
+        await contentStorage.deleteBefore(weekAgo);
         res.json('Cleared DB entries older than one week');
     } catch (error) {
         logger.error('DB Clearing error', { error });
@@ -144,15 +143,15 @@ app.get('/api/:category', async (req, res) => {
 
 // Front end setup
 if (process.env.NODE_ENV !== 'development') {
-  // Serve static files from the React app
-  app.use(express.static(path.join(__dirname, "build")));
+    // Serve static files from the React app
+    app.use(express.static(path.join(__dirname, "build")));
 
-  // Handle React routing, return index.html for unknown routes
-  app.get("*", (req, res) => {
-    res.sendFile(path.join(__dirname, "build", "index.html"));
-  });
+    // Handle React routing, return index.html for unknown routes
+    app.get("*", (req, res) => {
+        res.sendFile(path.join(__dirname, "build", "index.html"));
+    });
 }
 
 app.listen(PORT, () => {
-  logger.info('Server is up and running on port %d', PORT);
+    logger.info('Server is up and running on port %d', PORT);
 });

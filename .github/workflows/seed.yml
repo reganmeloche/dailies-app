@@ -3,7 +3,6 @@ name: Scheduled Calls
 on:
   schedule:
     - cron: '0 12 * * *'   # Daily at 12:00 UTC
-    - cron: '0 12 * * 0'   # Weekly on Sunday at 12:00 UTC
     - cron: '0 12 * * 1'   # Weekly on Monday at 12:00 UTC
   workflow_dispatch: # manual trigger setup
     inputs:
@@ -14,7 +13,6 @@ on:
         type: choice
         options:
           - daily
-          - weekly
           - clear
 
 jobs:
@@ -27,20 +25,7 @@ jobs:
     steps:
       - name: Daily seed call
         run: |
-          curl -X POST ${{ secrets.URL }}/api/seed?frequency=daily \
-            -H "Content-Type: application/json" \
-            -H "x-seed-secret: ${{ secrets.SEED_SECRET }}"
-  
-  weekly-call:
-    if: | 
-      (github.event_name == 'schedule' && github.event.schedule == '0 12 * * 0') || 
-      (github.event_name == 'workflow_dispatch' && (inputs.run == 'weekly'))
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Weekly Seed call
-        run: |
-          curl -X POST ${{ secrets.URL }}/api/seed?frequency=weekly \
+          curl -X POST ${{ secrets.URL }}/api/seed \
             -H "Content-Type: application/json" \
             -H "x-seed-secret: ${{ secrets.SEED_SECRET }}"
   

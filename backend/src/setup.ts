@@ -8,9 +8,6 @@ import { Config } from './config';
 import { Category } from "./classes/category";
 import QuoteLib from "./libs/quoteLib";
 import RiddleLib from "./libs/riddleLib";
-import PoemLib from "./libs/poemLib";
-import PoemApi from "./helpers/poemApi";
-import TropeLib from "./libs/tropeLib";
 import FactLib from "./libs/factLib";
 import PictureLib from "./libs/pictureLib";
 import QuizLib from "./libs/quizLib";
@@ -22,9 +19,8 @@ import OpenAiApi, { OpenAiOptions } from "./helpers/llmApi";
 import { PrismaClient } from '@prisma/client';
 import ContentStorage from "./contentStorage";
 import TipLib from "./libs/tipLib";
-import RecipeLib from "./libs/recipeLib";
 import ArtLib from "./libs/artLib";
-import MusicLib from "./libs/musicLib";
+import SoftwareLib from "./libs/softwareLib";
 
 interface Services {
     contentStorage: ContentStorage,
@@ -35,9 +31,7 @@ interface Services {
 
 function setup(config: Config): Services {
     const ninjaApi = new NinjaApi(config.ninjasApiKey);
-    const poemApi = new PoemApi();
     const artApi = new ArtApi();
-
 
     const googleClient = new OAuth2Client(config.googleClientId, config.googleClientSecret, config.googleRedirectURI);
     const authLib = new AuthLib(googleClient);
@@ -46,7 +40,7 @@ function setup(config: Config): Services {
     const openAiOptions = new OpenAiOptions(
         config.openAIApiKey,
         'https://api.openai.com/v1/chat/completions',
-        'gpt-3.5-turbo',
+        'gpt-4.1-mini',
         700,
         0.85
     );
@@ -72,12 +66,15 @@ function setup(config: Config): Services {
         ['canadian history', 'advanced'],
         ['geography', 'advanced'],
         ['ancient history', 'advanced'],
+        ['middle ages', 'advanced'],
         ['economics', 'advanced'],
         ['canadian politics', 'advanced'],
         ['political theory', 'advanced'],
         ['nuclear energy and nuclear politics', 'intermediate'],
         ['Ethical AI', 'advanced'],
         ['AI principles', 'advanced'],
+        ['animals', 'intermediate'],
+        ['wildcard', 'intermediate'],
 
         // Tech
         ['databases', 'intermediate'], 
@@ -89,36 +86,32 @@ function setup(config: Config): Services {
     ];
 
     const tipTopics = [
-        ['health', 'wellness', 'fitness', 'nutrition', 'first aid', 'dog health'],
-        ['technology', 'programming', 'c++', 'software architecture', 'cybersecurity'],
-        ['productivity', 'time management', 'organization', 'random', 'life hacks'],
+        'health', 'wellness', 'fitness', 'nutrition', 'first aid', 'dog health', 'dog training',
+        'technology', 'programming', 'c++', 'software architecture', 'cybersecurity',
+        'productivity', 'time management', 'organization', 'random', 'life hacks', 'wildcard'
     ];
 
-    const cuisinePrompts: string[] = [];
-
-    const genrePrompts: string[] = [];
+    const dbClient = new PrismaClient();
+    const contentStorage = new ContentStorage(dbClient);
 
     const lib = new ContentFetcher(
+        contentStorage,
         new ComicLib(),
         new JokeLib(ninjaApi),
         new QuoteLib(ninjaApi),
-        new RiddleLib(ninjaApi),
-        new PoemLib(poemApi),
-        new TropeLib(),
-        new FactLib(ninjaApi),
+        new RiddleLib(llmApi),
+        new FactLib(llmApi),
         new PictureLib(),
         new QuizLib(llmApi, quizTopics),
         new TipLib(llmApi, tipTopics),
-        new RecipeLib(llmApi, cuisinePrompts),
         new ArtLib(artApi),
-        new MusicLib(llmApi, genrePrompts)
+        new SoftwareLib(llmApi)
     );
 
-    const dbClient = new PrismaClient();
-    const seeder = new Seeder(lib, initialCategories, dbClient);
+    const seeder = new Seeder(lib, initialCategories, contentStorage);
 
     const services: Services = {
-        contentStorage: new ContentStorage(dbClient),
+        contentStorage,
         categories: initialCategories,
         authLib: authLib,
         seeder: seeder,

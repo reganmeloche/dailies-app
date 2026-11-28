@@ -1,30 +1,18 @@
-export class SingleTip {
+export class Tip {
     public theme: string
     public text: string;
+    public summary: string;
 
-    constructor(theme:string, text: string) {
+    constructor(theme:string, text: string, summary: string) {
         this.theme = theme;
         this.text = text;
+        this.summary = summary;
     }
 }
 
-class Tip {
-    public tips: SingleTip[];
+export const sampleTip: Tip = new Tip("health", "Eat a balanced diet rich in fruits and vegetables to maintain good health.", "health diet nutrition");
 
-    constructor(tips: SingleTip[]) {
-      this.tips = tips;
-    }
-}
-
-
-export const sampleTip: Tip = new Tip(
-    [
-        new SingleTip("health", "Eat a balanced diet rich in fruits and vegetables to maintain good health."),
-        new SingleTip("tech", "Regularly update your software to protect against security vulnerabilities."),
-        new SingleTip("random", "Take short breaks during work to improve focus and productivity."),
-    ]
-);
-
+// remove?
 export const sampleTipString: string = `
 {
     "tips": [
