@@ -10,6 +10,7 @@ import logger from './utils/logger';
 dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3001;
+const DAYS_TO_KEEP = 14;
 
 // Middleware to parse JSON
 app.use(express.json());
@@ -107,10 +108,10 @@ app.post('/api/seed/:category', requireSeedSecret, async (req, res) => {
 // Clear DB entries older than one week
 app.post('/api/clear', requireSeedSecret, async (req, res) => {
     try {
-        const weekAgo = new Date();
-        weekAgo.setDate(weekAgo.getDate() - 7);
-        await contentStorage.deleteBefore(weekAgo);
-        res.json('Cleared DB entries older than one week');
+        const deleteBeforeDate = new Date();
+        deleteBeforeDate.setDate(deleteBeforeDate.getDate() - DAYS_TO_KEEP);
+        await contentStorage.deleteBefore(deleteBeforeDate);
+        res.json(`Cleared DB entries older than ${DAYS_TO_KEEP} days`);
     } catch (error) {
         logger.error('DB Clearing error', { error });
         res.status(500).json({ error: 'Clearing DB failed.' });
