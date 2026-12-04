@@ -1,35 +1,42 @@
-import Tip from '../classes/tip';
+import TipSet, { Tip } from '../classes/tip';
 import { ILlmApi } from '../helpers/llmApi';
 import logger from '../utils/logger';
 
 export interface ITipLib {
-    fetchTip(prevTips: string[]): Promise<Tip | null>;
+    fetchTips(prevTips: string[]): Promise<TipSet | null>;
 } 
 
 class TipLib implements ITipLib {
     private _llmApi: ILlmApi;
-    private _tipTopics: string[];
+    private _tipTopics: string[][];
     
-    constructor(llmApi: ILlmApi, tipTopics: string[]) {
+    constructor(llmApi: ILlmApi, tipTopics: string[][]) {
         this._llmApi = llmApi;
         this._tipTopics = tipTopics;
     }
 
-    public async fetchTip(prevTips: string[] = []): Promise<Tip | null> {
-        const prompt = TipLib.generatePrompt(this._tipTopics, prevTips);
-
+    public async fetchTips(prevTips: string[] = []): Promise<TipSet | null> {
         try {
-            const response = await this._llmApi.query(prompt);
-            return JSON.parse(response) as Tip;
+            const results: TipSet = new TipSet({}, "");
+
+            for (const topics of this._tipTopics) {
+                const randomIndex = Math.floor(Math.random() * topics.length);
+                const topic = topics[randomIndex];
+                const prompt = TipLib.generatePrompt(topic, prevTips);
+                const response = await this._llmApi.query(prompt);
+                results.tipDict[topic] = JSON.parse(response) as Tip;
+            }
+
+            results.summary = Object.values(results.tipDict).map(tip => tip.summary).join(', ');
+
+            return results;
         } catch (error) {
             logger.error('Error fetching tip', { error });
             return null;
         }
     }
 
-    private static generatePrompt(topics: string[], prevTips: string[] = []): string {
-        const randomIndex = Math.floor(Math.random() * topics.length);
-        const topic = topics[randomIndex];
+    private static generatePrompt(topic: string, prevTips: string[] = []): string {
         const prevTipsStr = prevTips.join(', ');
 
         return `
@@ -49,7 +56,6 @@ class TipLib implements ITipLib {
             Do not repeat previous tips or generate advice that substantially overlaps with their underlying idea. Look for a different technique, scenario, or insight.
 
             Return exactly one valid JSON object:
-
             {
             "theme": "The topic this tip relates to",
             "text": "The practical tip, with sufficient detail to explain how and when to apply it.",
@@ -60,7 +66,6 @@ class TipLib implements ITipLib {
 
             Return only valid JSON. No markdown, code fences, or additional text.
         `;
-
     }
 }
 

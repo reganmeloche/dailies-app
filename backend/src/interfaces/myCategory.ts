@@ -5,9 +5,9 @@ import CalvinAndHobbes from '../classes/calvinAndHobbes';
 import Riddle from '../classes/riddle';
 import Picture from '../classes/picture';
 import Quiz from '../classes/quiz';
-import Tip from '../classes/tip';
+import TipSet from '../classes/tip';
 import Art from '../classes/art';
 import Software from '../classes/software'
 
 export type MyCategory = Joke | Riddle | Quote | Fact | CalvinAndHobbes | 
-    Picture | Quiz | Tip | Art | Software;
+    Picture | Quiz | TipSet | Art | Software;

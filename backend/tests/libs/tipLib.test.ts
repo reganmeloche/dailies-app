@@ -1,7 +1,6 @@
 import { mock } from 'ts-jest-mocker';
 import { ILlmApi } from '../../src/helpers/llmApi';
 import TipLib from '../../src/libs/tipLib';
-import { sampleTip, sampleTipString } from '../../src/classes/tip';
 
 describe('TipLib Tests', () => {
     let api: jest.Mocked<ILlmApi>;
@@ -9,18 +8,31 @@ describe('TipLib Tests', () => {
 
     beforeEach(() => {
         api = mock<ILlmApi>();
-
-        sut = new TipLib(api, [["health"], ["tech"], ["random"]]);
+        sut = new TipLib(api, [["health"], ["tech"]]);
     });
 
     it('should get tip', async () => {
-        const testApiValue = sampleTipString;
-        api.query.mockResolvedValue(testApiValue);
-        const result = await sut.fetchTips();
-        expect(result!.tips.length).toEqual(3);
-        expect(result!.tips[0].theme).toEqual('health');
+        const testApiValue1 = `{
+            "theme": "health theme",
+            "text": "Drink water",
+            "summary": "stay hydrated"
+        }`;
+
+        const testApiValue2 = `{
+            "theme": "tech theme",
+            "text": "Update software",
+            "summary": "stay safe"
+        }`;
+
+        api.query.mockResolvedValueOnce(testApiValue1).mockResolvedValueOnce(testApiValue2);
         
-        expect(api.query).toHaveBeenCalled();
+        const result = await sut.fetchTips();
+
+        expect(Object.keys(result!.tipDict).length).toEqual(2);
+        expect(result!.tipDict['health'].theme).toEqual('health theme');
+        expect(result!.tipDict['tech'].theme).toEqual('tech theme');
+        expect(result!.summary).toEqual('stay hydrated, stay safe');
+        expect(api.query).toHaveBeenCalledTimes(2);
     });
 
 });

@@ -1,25 +1,33 @@
 import React, { useState, useEffect } from 'react';
-import Tip from '@shared/tip';
+import { TipSet } from '@shared/tip';
 
 const TipDisplay: React.FC = () => {
-    const [tip, setTip] = useState<Tip | null>(null);
+    const [tips, setTips] = useState<TipSet | null>(null);
 
     useEffect(() => {
-        const fetchTip = async () => {
+        const fetchTips = async () => {
             const response = await fetch('/api/tip');
-            const data = await response.json();
-            setTip(data);
+            const data: TipSet = await response.json();
+            setTips(data);
         };
-    
-        fetchTip();  
+
+        fetchTips();
     }, []);
 
-    if (!tip) { return <p>Loading...</p>}
+    if (!tips) {
+        return <p>Loading...</p>;
+    }
+
     return (
         <div className="component-container">
-            <h3 className="component-title">Daily Tip</h3>
-            <p className="my-label">{tip.theme}</p>
-            <p className="my-description">{tip.text}</p>
+            <h3 className="component-title">Daily Tips</h3>
+
+            {Object.entries(tips.tipDict).map(([key, tip]) => (
+                <div key={key}>
+                    <p className="my-label">{tip.theme}</p>
+                    <p className="my-description">{tip.text}</p>
+                </div>
+            ))}
         </div>
     );
 };

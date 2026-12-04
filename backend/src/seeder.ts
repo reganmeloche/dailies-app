@@ -26,7 +26,7 @@ class Seeder {
         [CategoryEnum.RIDDLE]: () => this.mainLib.getRiddle(),
         [CategoryEnum.PICTURE]: () => this.mainLib.getPicture(),
         [CategoryEnum.QUIZ]: () => this.mainLib.getQuiz(),
-        [CategoryEnum.TIP]: () => this.mainLib.getTip(),
+        [CategoryEnum.TIP]: () => this.mainLib.getTips(),
         [CategoryEnum.ART]: () => this.mainLib.getArt(),
         [CategoryEnum.SOFTWARE]: () => this.mainLib.getSoftware(),
     };

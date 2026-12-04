@@ -5,7 +5,7 @@ import CalvinAndHobbes from '../classes/calvinAndHobbes';
 import Riddle from '../classes/riddle';
 import Picture from '../classes/picture';
 import Quiz from '../classes/quiz';
-import Tip from '../classes/tip';
+import TipSet from '../classes/tip';
 import Art from '../classes/art';
 import Software from '../classes/software';
 
@@ -18,7 +18,7 @@ export default interface IFetchContent {
     getCalvinAndHobbes(): Promise<CalvinAndHobbes | null>;
     getPicture(): Promise<Picture | null>,
     getQuiz(): Promise<Quiz | null>,
-    getTip(): Promise<Tip | null>,
+    getTips(): Promise<TipSet | null>,
     getArt(): Promise<Art | null>;
     getSoftware(): Promise<Software | null>;
 } 

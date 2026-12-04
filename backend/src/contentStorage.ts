@@ -11,7 +11,7 @@ import { sampleQuotes } from './classes/quote';
 import { sampleRiddles } from './classes/riddle';
 import { samplePicture } from './classes/picture';
 import { sampleQuiz } from './classes/quiz';
-import { sampleTip } from './classes/tip';
+import { sampleTipSet } from './classes/tip';
 import { sampleSoftware } from './classes/software';
 import IStoreContent from './interfaces/IStoreContent';
 
@@ -33,7 +33,7 @@ class ContentStorage implements IStoreContent {
             [CategoryEnum.RIDDLE]: sampleRiddles[0],
             [CategoryEnum.PICTURE]: samplePicture,
             [CategoryEnum.QUIZ]: sampleQuiz,
-            [CategoryEnum.TIP]: sampleTip,
+            [CategoryEnum.TIP]: sampleTipSet,
             [CategoryEnum.SOFTWARE]: sampleSoftware,
         };
     }

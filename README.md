@@ -74,17 +74,17 @@ The application uses Google Login. There are integrations on both the front-end 
 # TODOS
 
 ## Dev ops
-- Testing: Clean up and add unit tests, integration tests (postman), code coverage 
 - Update from create-react-app to vite
 - Review and re-integrate auth
 - Optimize build size and deployment
+- Testing: integration tests (postman), code coverage 
 - Monitoring, observability, alerting (e.g. on seed/fetch failures)
 - CI/CD: Run lint/test/build in github, plus deployment
 
 ## Features
 - UI update - make it fun
-- Comic parsing
-- Add topics to facts
+- Comic and trope parsing
+- Maybe: Add topics to facts (including wildcard)
 - User functionality: Ability to like/save favourites, 
 - RAG integration: Integrate with user's google drive and generate content
 - Other categories: exercise, this day in history, city, weather, word of the day

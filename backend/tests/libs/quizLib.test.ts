@@ -9,7 +9,6 @@ describe('QuizLib Tests', () => {
 
     beforeEach(() => {
         api = mock<ILlmApi>();
-
         sut = new QuizLib(api, [['Test', 'easy']]);
     });
 

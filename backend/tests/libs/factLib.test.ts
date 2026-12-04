@@ -1,27 +1,29 @@
 import { mock } from 'ts-jest-mocker';
 import FactLib from '../../src/libs/factLib';
-import { INinjaApi } from '../../src/helpers/ninjaApi';
+import { ILlmApi } from '../../src/helpers/llmApi';
 
 describe('FactLib Tests', () => {
-    let api: jest.Mocked<INinjaApi>;
+    let api: jest.Mocked<ILlmApi>;
     let sut: FactLib;
 
     beforeEach(() => {
-        api = mock<INinjaApi>();
-
+        api = mock<ILlmApi>();
         sut = new FactLib(api);
     });
 
     it('should get fact', async () => {
-        const testApiValue = 
-        [
-          {
-            "fact": "After the Eiffel Tower was built, one person was killed during the installation of the lifts. No one was killed during the actual construction of the tower"
-          }
-        ];
-        api.fetch.mockResolvedValue(testApiValue);
+        const sampleText = 'After the Eiffel Tower was built, one person was killed during the installation of the lifts. No one was killed during the actual construction of the tower';
+        const testApiValue = `{
+			"title": "Eiffel Tower lifts fatality",
+			"text": "${sampleText}",
+			"summary": "eiffel tower lifts"
+		}`;
+        
+        api.query.mockResolvedValue(testApiValue);
+
         const result = await sut.fetchFact();
-        expect(result!.text).toEqual('After the Eiffel Tower was built, one person was killed during the installation of the lifts. No one was killed during the actual construction of the tower');
-        expect(api.fetch).toHaveBeenCalled();
+        
+		expect(result!.text).toEqual(sampleText);
+        expect(api.query).toHaveBeenCalled();
     });
 });

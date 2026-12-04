@@ -86,9 +86,9 @@ function setup(config: Config): Services {
     ];
 
     const tipTopics = [
-        'health', 'wellness', 'fitness', 'nutrition', 'first aid', 'dog health', 'dog training',
-        'technology', 'programming', 'c++', 'software architecture', 'cybersecurity',
-        'productivity', 'time management', 'organization', 'random', 'life hacks', 'wildcard'
+        ['health', 'wellness', 'fitness', 'nutrition', 'first aid', 'dog health', 'dog training'],
+        ['technology', 'programming', 'c++', 'software architecture', 'cybersecurity', 'object-oriented programming'],
+        ['productivity', 'relationships', 'self-improvement', 'time management', 'organization', 'random', 'life hacks', 'wildcard']
     ];
 
     const dbClient = new PrismaClient();
