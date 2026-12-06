@@ -16,10 +16,10 @@ const FactDisplay: React.FC = () => {
 
     if (!fact) { return <p>Loading...</p>}
     return (
-        <div className="component-container">
-            <h3 className="component-title">Fact of the Day</h3>
+        <div className="category-container">
+            <h3 className="category-title">Fact of the Day</h3>
             {fact.title && <p className="my-label">{fact.title}</p>}
-            {fact.text && <p className="my-description">{fact.text}</p>}
+            {fact.text && <p className="my-text">{fact.text}</p>}
         </div>
     );
 };

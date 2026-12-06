@@ -20,20 +20,22 @@ const RiddleDisplay: React.FC = () => {
     }
 
     return (
-        <div className="component-container">
-            <h3 className="component-title">Riddle of the Day</h3>
-
-            {riddle.title && (<p className="my-label">{riddle.title}</p>)}
-
-            {riddle.question && (<p className="my-description">{riddle.question}</p>)}
-
-            {riddle.answer && (
-                <div className="solution" onClick={() => setShowAnswer(true)}>
-                    {showAnswer ? 
-                        (<p>{riddle.answer}</p>) : 
-                        (<span className="solution-prompt">Answer</span>)}
-                </div>
-            )}
+        <div className="category-container">
+            <h3 className="category-title">Riddle of the Day</h3>
+            {riddle.title && <p className="my-label">{riddle.title}</p>}
+            {riddle.question && <p className="my-text">{riddle.question}</p>}
+            <div className="solution">
+                {showAnswer ? (
+                    <p className="solution-answer">{riddle.answer}</p>
+                ) : (
+                    <button
+                        className="solution-prompt"
+                        onClick={() => setShowAnswer(true)}
+                    >
+                        Answer <span aria-hidden="true">↗</span>
+                    </button>
+                )}
+            </div>
         </div>
     );
 };

@@ -23,13 +23,18 @@ const Content: React.FC = () => {
     };
 
     return (
-        <div className="row" style={{ margin: 0, height:'100%' }}>
-            <div className="col-3" style={{ padding: 20, backgroundColor: '#1F2933'}}>
-                <Menu dailyItems={dailies} selected={selected} onItemClick={handleCategoryClick} />
-            </div>
-            <div className="col-9" style={{ padding: 20, borderLeft: '2px solid #dee2e6', overflowY: 'auto', height:'100%' }}>
+        <div className="content-layout">
+            <aside className="content-sidebar">
+                <Menu
+                    dailyItems={dailies}
+                    selected={selected}
+                    onItemClick={handleCategoryClick}
+                />
+            </aside>
+
+            <main className="content-main">
                 <Display selected={selected} />
-            </div>
+            </main>
         </div>
     );
 };

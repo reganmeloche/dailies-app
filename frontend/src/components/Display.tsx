@@ -1,5 +1,4 @@
 import React from 'react';
-import './Display.css';
 import JokeDisplay from './categories/JokeDisplay';
 import FactDisplay from './categories/FactDisplay';
 import QuoteDisplay from './categories/QuoteDisplay';

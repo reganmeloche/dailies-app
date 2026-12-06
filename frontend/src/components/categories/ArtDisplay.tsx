@@ -15,14 +15,17 @@ const ArtDisplay: React.FC = () => {
     }, []);
 
     if (!art) { return <p>Loading...</p>}
+
     return (
-        <div className="component-container">
-            <h3 className="component-title">Artwork</h3>
+        <div className="category-container">
+            <h3 className="category-title">Artwork</h3>
             <p className="my-label">{art.name} by {art.artist} ({art.year})</p>
+
             <div className="my-frame">
                 <img src={art.url} alt={art.name} />
             </div>
-            <p className="my-description">{art.description}</p>
+
+            <p className="my-text">{art.description}</p>
         </div>
     );
 };

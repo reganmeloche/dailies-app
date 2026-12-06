@@ -9,19 +9,17 @@ interface MenuProps {
 
 const Menu: React.FC<MenuProps> = ({ dailyItems, selected, onItemClick }) => {
     return (
-        <>
-        <div className="list-group">
+        <nav className="category-menu">
             {dailyItems.map(item => (
-            <button
-                key={item.name}
-                className={`list-group-item list-group-item-action py-1 ${selected === item.name ? 'active' : ''}`}
-                onClick={() => onItemClick(item.name)}
-            >
-                {item.title}
-            </button>
+                <button
+                    key={item.name}
+                    className={`menu-item ${selected === item.name ? 'active' : ''}`}
+                    onClick={() => onItemClick(item.name)}
+                >
+                    {item.title}
+                </button>
             ))}
-        </div>
-        </>
+        </nav>
     );
 };
 

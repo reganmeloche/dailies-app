@@ -14,20 +14,24 @@ const TipDisplay: React.FC = () => {
         fetchTips();
     }, []);
 
+    const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
     if (!tips) {
         return <p>Loading...</p>;
     }
 
     return (
-        <div className="component-container">
-            <h3 className="component-title">Daily Tips</h3>
+        <div className="category-container">
+            <h3 className="category-title">Daily Tips</h3>
 
-            {Object.entries(tips.tipDict).map(([key, tip]) => (
-                <div key={key}>
-                    <p className="my-label">{tip.theme}</p>
-                    <p className="my-description">{tip.text}</p>
-                </div>
-            ))}
+            <div className="tips-list">
+                {Object.entries(tips.tipDict).map(([key, tip]) => (
+                    <div className="tip-item" key={key}>
+                        <p className="my-label">{capitalize(tip.theme)}</p>
+                        <p className="my-text">{tip.text}</p>
+                    </div>
+                ))}
+            </div>
         </div>
     );
 };

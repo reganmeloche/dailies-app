@@ -1,7 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
 import Software from '@shared/software';
-import './SoftwareDisplay.css';
 
 const SoftwareDisplay: React.FC = () => {
     const [software, setSoftware] = useState<Software | null>(null);
@@ -22,11 +21,11 @@ const SoftwareDisplay: React.FC = () => {
     }
 
     return (
-        <div className="component-container">
-            <h3 className="component-title">Daily Software Challenge</h3>
+        <div className="category-container">
+            <h3 className="category-title">Daily Software Challenge</h3>
 
             <p className="my-label">{software.title}</p>
-            <p className="my-description">{software.problem}</p>
+            <p className="my-text">{software.problem}</p>
 
             {software.code && (
                 <div className="software-code-container">
@@ -36,14 +35,16 @@ const SoftwareDisplay: React.FC = () => {
                 </div>
             )}
 
-            <div
-                className="solution"
-                onClick={() => setShowSolution(true)}
-            >
+            <div className="solution">
                 {showSolution ? (
-                    <p>{software.solution}</p>
+                    <p className="solution-answer">{software.solution}</p>
                 ) : (
-                    <span className="solution-prompt">Solution</span>
+                    <button
+                        className="solution-prompt"
+                        onClick={() => setShowSolution(true)}
+                    >
+                        Solution <span aria-hidden="true">↗</span>
+                    </button>
                 )}
             </div>
         </div>

@@ -16,8 +16,8 @@ const PictureDisplay: React.FC = () => {
 
     if (!picture) { return <p>Loading...</p>}
     return (
-        <div className="component-container">
-            <h3 className="component-title">Picture of the Day</h3>
+        <div className="category-container">
+            <h3 className="category-title">Picture of the Day</h3>
             <p className="my-label">{picture.title}</p>
             <div className="my-frame">
                 <img src={picture.url} alt={picture.title} />

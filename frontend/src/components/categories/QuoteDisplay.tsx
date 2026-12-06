@@ -16,9 +16,9 @@ const QuoteDisplay: React.FC = () => {
 
     if (!quote) { return <p>Loading...</p>}
     return (
-        <div className="component-container">
-            <h3 className="component-title">Quote of the Day</h3>
-            {quote.text && <p className="quote-text">{quote.text}</p>}
+        <div className="category-container">
+            <h3 className="category-title">Quote of the Day</h3>
+            {quote.text && <p className="quote-text">“{quote.text}”</p>}
             {quote.author && <p className="quote-author">- {quote.author}</p>}
         </div>
     );

@@ -28,22 +28,29 @@ const QuizDisplay: React.FC = () => {
     }
 
     return (
-        <div className="component-container">
-            <h3 className="component-title">Daily Quiz: {quiz.title}</h3>
+        <div className="category-container">
+            <h3 className="category-title">Daily Quiz: {quiz.title}</h3>
 
-            <div className="list-group">
+            <div className="quiz-list">
                 {quiz.questions.map((item, index) => (
-                    <div key={index} className="list-group-item">
-                        <p className="my-label">{item.question}</p>
+                    <div key={index} className="quiz-item">
+                        <p className="my-big-text">{item.question}</p>
 
-                        <div className="solution" onClick={() => revealAnswer(index)}>
-                            {visibleAnswers[index] ? (
-                                <>
-                                    <p className="text-success">{item.answer}</p>
-                                    <p className="my-description">{item.explanation}</p>
-                                </>
-                            ) : (
-                                <span className="solution-prompt">Answer</span>
+                        <div className="solution">
+                            {visibleAnswers[index] ? (<>
+                                <p className="solution-answer">{item.answer}</p>
+                                {item.explanation && (
+                                    <p className="my-text">
+                                        {item.explanation}
+                                    </p>
+                                )}
+                            </>) : (
+                                <button
+                                    className="solution-prompt"
+                                    onClick={() => revealAnswer(index)}
+                                >
+                                    Answer <span aria-hidden="true">↗</span>
+                                </button>
                             )}
                         </div>
                     </div>

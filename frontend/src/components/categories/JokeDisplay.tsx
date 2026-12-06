@@ -16,10 +16,12 @@ const JokeDisplay: React.FC = () => {
 
     if (!joke) { return <p>Loading...</p>}
     return (
-        <div className="component-container">
-            <h3 className="component-title">Joke of the Day</h3>
-            <p className="my-label">{joke.question}</p>
-            {joke.punchline && <p className="my-description">{joke.punchline}</p>}
+        <div className="category-container">
+            <h3 className="category-title">Joke of the Day</h3>
+            <p className="my-big-text">{joke.question}</p>
+            {joke.punchline && (
+                <p className="joke-punchline">{joke.punchline}</p>
+            )}
         </div>
     );
 };
