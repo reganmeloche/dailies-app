@@ -75,18 +75,17 @@ The application uses Google Login. There are integrations on both the front-end 
 
 ## Dev ops
 - Update from create-react-app to vite
-- Review and re-integrate auth
 - Optimize build size and deployment
 - Testing: integration tests (postman), code coverage 
 - Monitoring, observability, alerting (e.g. on seed/fetch failures)
 - CI/CD: Run lint/test/build in github, plus deployment
+- Review and re-integrate auth
 
 ## Features
-- UI update - make it fun
 - Comic and trope parsing
-- Maybe: Add topics to facts (including wildcard)
+- Maybe: Add topics to facts (including wildcard); better jokes...
 - User functionality: Ability to like/save favourites, 
 - RAG integration: Integrate with user's google drive and generate content
 - Other categories: exercise, this day in history, city, weather, word of the day
-- Category improvements: e.g. better jokes, facts, ... look into alternate sources
+- Category improvements: e.g. better jokes, ... look into alternate sources
 
