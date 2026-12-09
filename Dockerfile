@@ -49,7 +49,7 @@ COPY --from=backend /app/dist ./dist
 COPY --from=backend /app/package*.json ./
 COPY --from=backend /app/node_modules ./node_modules
 
-COPY --from=frontend /app/frontend/build ./dist/build
+COPY --from=frontend /app/frontend/dist ./dist/build
 
 EXPOSE 3001
 

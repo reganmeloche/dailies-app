@@ -25,31 +25,10 @@ Or you can pull the image from DockerHub before running: `docker pull reganmeloc
 You can also run tests and linting on the backend using the appropriate npm commands.
 
 ## Deployment
+
 These instructions are for Azure deployment.
 
-In the front-end index.tsx, ensure StrictMode is enabled.
-
-### Regular App Service
-Setting up the applications to run together can be accomplished using the backend `npm run build-all` command, which does the following:
-- creates a dist folder
-- builds the backend using tsc
-- builds the front-end
-- moves the front-end build to the dist folder 
-
-Ensure that node_modules are not included with the deployment (this may need to be removed manually pre-deployment, since the .azureignore doesn't seem to work)
-
-Ensure the .deployment file includes the following
-```
-[config]
-SCM_DO_BUILD_DURING_DEPLOYMENT=false
-```
-Otherwise, Azure (oryx) may attempt to do a build, which can kill the limited memory.
-
-Deploy *just the backend* folder to the cloud provider (e.g. Azure).
-
-The app should be configured to run `npm install && npm run start` command. 
-
-Make sure to set any environment variables on the prod server. When NODE_ENV=development, the app expects the frontend and backend to be run separately, and it will use env vars found in the configdev.ts folder. If production, then the backend is set up to serve files from the dist/build folder, and the env vars will come from process.env.
+In the front-end main.tsx, ensure StrictMode is enabled.
 
 ### Containerized App Service
 
@@ -74,17 +53,17 @@ The application uses Google Login. There are integrations on both the front-end 
 # TODOS
 
 ## Dev ops
-- Update from create-react-app to vite
-- Optimize build size and deployment
 - Testing: integration tests (postman), code coverage 
 - Monitoring, observability, alerting (e.g. on seed/fetch failures)
 - CI/CD: Run lint/test/build in github, plus deployment
+- Optimize build size and deployment
 - Review and re-integrate auth
 
 ## Features
-- Comic and trope parsing
+- Comic
 - Maybe: Add topics to facts (including wildcard); better jokes...
 - User functionality: Ability to like/save favourites, 
+- Trop parsing
 - RAG integration: Integrate with user's google drive and generate content
 - Other categories: exercise, this day in history, city, weather, word of the day
 - Category improvements: e.g. better jokes, ... look into alternate sources

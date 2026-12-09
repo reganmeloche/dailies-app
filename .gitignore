@@ -10,9 +10,11 @@
 /backend/coverage
 
 # production
+/dist
 /build
 /frontend/build
 /backend/dist
+/frontend/dist
 
 # misc
 .DS_Store
